@@ -1,0 +1,16 @@
+<h1>Books</h1>
+<a href="{{url_for('add_book')}}">Add Book</a>
+<table border="1" cellpadding="6">
+    <tr>
+        <th>ID</th><th>Title</th><th>Author</th><th>ISBN</th><th>copies</th>
+    </tr>
+    {% for book in books %}
+    <tr>
+        <td>{{book.id}}</td>
+        <td>{{book.title}}</td>
+        <td>{{book.author}}</td>
+        <td>{{book.isbn}}</td>
+        <td>{{book.copies}}</td>
+    </tr>
+    {% endfor %}
+</table>

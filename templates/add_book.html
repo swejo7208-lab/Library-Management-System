@@ -1,0 +1,11 @@
+<h1>Add Book</h1>
+{%if error%}<p style="color:red">{{error}}</p>
+{%endif%}
+<form method="POST">
+    <input name="title" placeholder="Title" required><br><br>
+    <input name="author" placeholder="Author" required><br><br>
+    <input name="isbn" placeholder="ISBN" required><br><br>
+    <input name="copies" type="number" value="1" min="1" required><br><br>
+    <button type="submit">Save</button>
+</form>
+<a href="{{url_for('books')}}">Back to Books</a>
