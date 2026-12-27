@@ -1,0 +1,10 @@
+<h1>Edit Book</h1>
+{%if error%}<p style="color:red">{{error}}</p>
+<form method="POST">
+    <input name="title" value="{{book['title']}}" required><br><br>
+    <input name="author" value="{{book['author']}}" required><br><br>
+    <input name="isbn" value="{{book['isbn']}}" required><br><br>
+    <input name="copies" type="number" value="{{book['copies']}}" min="0" required><br><br>
+    <button type="submit">Update</button>
+</form>
+<a href="{{url_for('books')}}">Books to books</a>
