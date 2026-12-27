@@ -1,0 +1,20 @@
+<h1>Issue Book</h1>
+{%if error%}<p style="color:red">{{error}}</p>{%endif%}
+<form method="POST">
+    <label>Member</label><br>
+    <select name="member_id" required>
+        {% for m in members%}
+        <option value="{{m['id']}}">{{m["name"]}}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+    <label>Book:</label><br>
+    <select name="book_id" required>
+        {%for b in books%}
+        <option value="{{b['id']}}">{{b["title"]}}({{b["copies"]}})</option>
+        {%endfor%}
+    </select>
+    <br><br>
+    <button type="submit">Issue</button>
+</form>
+<a href="{{url_for('home')}}">Back to home</a>
